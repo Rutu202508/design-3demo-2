@@ -6,14 +6,24 @@ import {
   useScroll,
   useSpring,
   useMotionValue,
+  Variants,
 } from 'framer-motion';
 
-const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+export const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+export const STAGGER_ITEM_VARIANTS: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: EASE_OUT_EXPO },
+  },
+};
 
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 240,
+    stiffness: 260,
     damping: 32,
     restDelta: 0.001,
   });
@@ -36,10 +46,10 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
+      exit={{ opacity: 0, y: -6 }}
+      transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
       className="min-h-[70vh]"
     >
       {children}
@@ -58,7 +68,7 @@ export function Reveal({
   children,
   className = '',
   delay = 0,
-  yOffset = 20,
+  yOffset = 18,
 }: RevealProps) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -70,8 +80,8 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: EASE_OUT_EXPO }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.5, delay, ease: EASE_OUT_EXPO }}
       className={className}
     >
       {children}
@@ -97,9 +107,9 @@ export function TextReveal({
   return (
     <div className={`overflow-hidden ${className}`}>
       <motion.div
-        initial={{ opacity: 0, y: '28%' }}
+        initial={{ opacity: 0, y: '24%' }}
         animate={{ opacity: 1, y: '0%' }}
-        transition={{ duration: 0.65, delay, ease: EASE_OUT_EXPO }}
+        transition={{ duration: 0.6, delay, ease: EASE_OUT_EXPO }}
       >
         {children}
       </motion.div>
@@ -110,11 +120,13 @@ export function TextReveal({
 export function StaggerContainer({
   children,
   className = '',
-  staggerDelay = 0.07,
+  staggerDelay = 0.06,
+  triggerOnMount = false,
 }: {
   children: React.ReactNode;
   className?: string;
   staggerDelay?: number;
+  triggerOnMount?: boolean;
 }) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -122,19 +134,34 @@ export function StaggerContainer({
     return <div className={className}>{children}</div>;
   }
 
+  const variants: Variants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: staggerDelay,
+      },
+    },
+  };
+
+  if (triggerOnMount) {
+    return (
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={variants}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: staggerDelay,
-          },
-        },
-      }}
+      viewport={{ once: true, amount: 0.08 }}
+      variants={variants}
       className={className}
     >
       {children}
@@ -156,17 +183,7 @@ export function StaggerItem({
   }
 
   return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 18 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.5, ease: EASE_OUT_EXPO },
-        },
-      }}
-      className={className}
-    >
+    <motion.div variants={STAGGER_ITEM_VARIANTS} className={className}>
       {children}
     </motion.div>
   );
@@ -175,14 +192,14 @@ export function StaggerItem({
 export function AnimatedCounter({
   value,
   suffix = '',
-  duration = 1.4,
+  duration = 1.3,
 }: {
   value: number;
   suffix?: string;
   duration?: number;
 }) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.4 });
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
   const shouldReduceMotion = useReducedMotion();
   const [displayValue, setDisplayValue] = useState(shouldReduceMotion ? value : 0);
 
@@ -228,14 +245,14 @@ interface MagneticProps {
 export function MagneticWrapper({
   children,
   className = '',
-  strength = 0.22,
+  strength = 0.2,
 }: MagneticProps) {
   const shouldReduceMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement | null>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 320, damping: 24 });
-  const springY = useSpring(y, { stiffness: 320, damping: 24 });
+  const springX = useSpring(x, { stiffness: 340, damping: 26 });
+  const springY = useSpring(y, { stiffness: 340, damping: 26 });
 
   if (shouldReduceMotion) {
     return <div className={className}>{children}</div>;
@@ -261,6 +278,7 @@ export function MagneticWrapper({
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      whileTap={{ scale: 0.98 }}
       style={{ x: springX, y: springY }}
       className={`inline-block ${className}`}
     >
@@ -277,12 +295,12 @@ export function GeometricBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-architectural-grid opacity-70" />
+      <div className="absolute inset-0 bg-architectural-grid opacity-75" />
       <div className="absolute -top-32 right-[-8%] w-[620px] h-[620px] rounded-full bg-gradient-to-br from-[#55A8F5]/14 via-[#1746A2]/8 to-transparent blur-3xl" />
-      <div className="absolute bottom-[-20%] left-[-6%] w-[460px] h-[460px] rounded-full bg-gradient-to-tr from-[#F3F7FD] via-[#55A8F5]/10 to-transparent blur-2xl" />
+      <div className="absolute bottom-[-20%] left-[-6%] w-[460px] h-[460px] rounded-full bg-gradient-to-tr from-[#F3F7FD] via-[#55A8F5]/10 to-transparent dark:from-[#1746A2]/15 dark:via-[#55A8F5]/5 blur-2xl" />
 
       <svg
-        className="absolute right-0 top-8 w-[640px] h-[640px] text-[#1746A2]/[0.07] hidden lg:block"
+        className="absolute right-0 top-8 w-[640px] h-[640px] text-[#1746A2]/[0.07] dark:text-[#55A8F5]/[0.12] hidden lg:block"
         viewBox="0 0 600 600"
         fill="none"
       >
@@ -294,7 +312,7 @@ export function GeometricBackdrop() {
           strokeWidth="1"
           strokeDasharray="6 8"
           animate={shouldReduceMotion ? undefined : { rotate: 360 }}
-          transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}
+          transition={{ duration: 96, repeat: Infinity, ease: 'linear' }}
           style={{ transformOrigin: '340px 280px' }}
         />
         <motion.circle
@@ -305,7 +323,7 @@ export function GeometricBackdrop() {
           strokeOpacity="0.45"
           strokeWidth="1"
           animate={shouldReduceMotion ? undefined : { rotate: -360 }}
-          transition={{ duration: 64, repeat: Infinity, ease: 'linear' }}
+          transition={{ duration: 68, repeat: Infinity, ease: 'linear' }}
           style={{ transformOrigin: '340px 280px' }}
         />
         <line x1="80" y1="280" x2="580" y2="280" stroke="currentColor" strokeWidth="0.75" />

@@ -7,7 +7,7 @@ import {
   GalleryCategory,
 } from '../data/profileData';
 import { PageHeader } from '../components/PageHeader';
-import { Reveal } from '../components/MotionPrimitives';
+import { EASE_OUT_EXPO, Reveal } from '../components/MotionPrimitives';
 import { ResilientImage } from '../components/ResilientImage';
 
 export function GalleryPage() {
@@ -56,10 +56,10 @@ export function GalleryPage() {
         subtitle="Moments from international conferences, robotics workshops, student capstone reviews, and institutional milestones."
       />
 
-      <section className="py-14 lg:py-20 bg-white">
+      <section className="py-14 lg:py-20 bg-white dark:bg-[#0B1426]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           {/* Filter Tabs */}
-          <Reveal className="flex flex-wrap items-center gap-2 mb-10 pb-6 border-b border-slate-200">
+          <Reveal className="flex flex-wrap items-center gap-2 mb-10 pb-6 border-b border-slate-200 dark:border-slate-800">
             <button
               type="button"
               onClick={() => {
@@ -69,7 +69,7 @@ export function GalleryPage() {
               className={`px-3.5 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 selectedCategory === 'All'
                   ? 'bg-[#1746A2] text-white'
-                  : 'bg-slate-100 text-[#202B3C] hover:bg-[#F3F7FD] hover:text-[#1746A2]'
+                  : 'bg-slate-100 dark:bg-[#13223D] text-[#202B3C] dark:text-slate-200 hover:bg-[#F3F7FD] dark:hover:bg-slate-800 hover:text-[#1746A2] dark:hover:text-[#55A8F5]'
               }`}
             >
               All Moments
@@ -87,7 +87,7 @@ export function GalleryPage() {
                   className={`px-3.5 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-[#1746A2] text-white'
-                      : 'bg-slate-100 text-[#202B3C] hover:bg-[#F3F7FD] hover:text-[#1746A2]'
+                      : 'bg-slate-100 dark:bg-[#13223D] text-[#202B3C] dark:text-slate-200 hover:bg-[#F3F7FD] dark:hover:bg-slate-800 hover:text-[#1746A2] dark:hover:text-[#55A8F5]'
                   }`}
                 >
                   {category}
@@ -96,55 +96,63 @@ export function GalleryPage() {
             })}
           </Reveal>
 
-          {/* Responsive Masonry Columns */}
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
-            {filteredItems.map((item, idx) => (
-              <motion.figure
-                key={item.id}
-                layout={!shouldReduceMotion}
-                initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: idx * 0.04 }}
-                className="break-inside-avoid group rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:border-[#1746A2]/45 transition-all"
-              >
-                <button
-                  type="button"
-                  onClick={() => setLightboxIndex(idx)}
-                  aria-label={`Open ${item.title} in lightbox`}
-                  className="relative block w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1746A2]"
+          {/* Responsive Masonry Columns with Smooth Category Switch */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedCategory}
+              initial={shouldReduceMotion ? undefined : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+              className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6"
+            >
+              {filteredItems.map((item, idx) => (
+                <motion.figure
+                  key={item.id}
+                  initial={shouldReduceMotion ? undefined : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.38, delay: idx * 0.04, ease: EASE_OUT_EXPO }}
+                  className="break-inside-avoid group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#13223D] overflow-hidden shadow-sm hover:border-[#1746A2]/45 dark:hover:border-[#55A8F5]/45 transition-all"
                 >
-                  <div className={`${item.aspectClass} w-full overflow-hidden`}>
-                    <ResilientImage
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full"
-                      imgClassName="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#102A56]/75 via-[#102A56]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
-                    <span className="text-xs font-medium text-white">
-                      Inspect Photograph
-                    </span>
-                    <span className="w-8 h-8 rounded-md bg-white/90 text-[#102A56] flex items-center justify-center">
-                      <Maximize2 className="w-4 h-4" />
-                    </span>
-                  </div>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(idx)}
+                    aria-label={`Open ${item.title} in lightbox`}
+                    className="relative block w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1746A2]"
+                  >
+                    <div className={`${item.aspectClass} w-full overflow-hidden`}>
+                      <ResilientImage
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full"
+                        imgClassName="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#102A56]/75 via-[#102A56]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
+                      <span className="text-xs font-medium text-white">
+                        Inspect Photograph
+                      </span>
+                      <span className="w-8 h-8 rounded-md bg-white/90 text-[#102A56] flex items-center justify-center">
+                        <Maximize2 className="w-4 h-4" />
+                      </span>
+                    </div>
+                  </button>
 
-                <figcaption className="p-5">
-                  <p className="text-[11px] font-semibold text-[#1746A2] mb-1">
-                    {item.category} · {item.date}
-                  </p>
-                  <h2 className="text-base font-semibold text-[#102A56] leading-snug">
-                    {item.title}
-                  </h2>
-                  <p className="mt-1.5 text-xs text-[#718096] leading-relaxed">
-                    {item.caption}
-                  </p>
-                </figcaption>
-              </motion.figure>
-            ))}
-          </div>
+                  <figcaption className="p-5">
+                    <p className="text-[11px] font-semibold text-[#1746A2] dark:text-[#55A8F5] mb-1">
+                      {item.category} · {item.date}
+                    </p>
+                    <h2 className="text-base font-semibold text-[#102A56] dark:text-white leading-snug">
+                      {item.title}
+                    </h2>
+                    <p className="mt-1.5 text-xs text-[#718096] dark:text-slate-400 leading-relaxed">
+                      {item.caption}
+                    </p>
+                  </figcaption>
+                </motion.figure>
+              ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
 
@@ -156,7 +164,7 @@ export function GalleryPage() {
             animate={{ opacity: 1 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0 }}
             onClick={() => setLightboxIndex(null)}
-            className="fixed inset-0 z-50 bg-[#102A56]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-[#102A56]/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           >
             <div
               onClick={(e) => e.stopPropagation()}
@@ -197,7 +205,7 @@ export function GalleryPage() {
                     initial={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.22 }}
+                    transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
                     className="w-full max-h-[68vh] rounded-xl overflow-hidden bg-black/20 flex items-center justify-center"
                   >
                     <img

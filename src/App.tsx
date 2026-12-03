@@ -7,6 +7,7 @@ import {
   useLocation,
 } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { PageTransition, ScrollProgressBar } from './components/MotionPrimitives';
@@ -92,6 +93,14 @@ function AnimatedRoutes() {
           }
         />
         <Route
+          path="/achievements/*"
+          element={
+            <PageTransition>
+              <AchievementsPage />
+            </PageTransition>
+          }
+        />
+        <Route
           path="/gallery"
           element={
             <PageTransition>
@@ -123,18 +132,20 @@ function AnimatedRoutes() {
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <ScrollToTop />
-        <div className="min-h-screen flex flex-col bg-white text-[#202B3C]">
-          <ScrollProgressBar />
-          <Navbar />
-          <main className="flex-1">
-            <AnimatedRoutes />
-          </main>
-          <Footer />
-        </div>
-      </BrowserRouter>
-    </MotionConfig>
+    <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <ScrollToTop />
+          <div className="min-h-screen flex flex-col bg-white dark:bg-[#0B1426] text-[#202B3C] dark:text-slate-100 transition-colors duration-200">
+            <ScrollProgressBar />
+            <Navbar />
+            <main className="flex-1">
+              <AnimatedRoutes />
+            </main>
+            <Footer />
+          </div>
+        </BrowserRouter>
+      </MotionConfig>
+    </ThemeProvider>
   );
 }

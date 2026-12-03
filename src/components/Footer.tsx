@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Mail, Linkedin, ArrowUpRight, MapPin } from 'lucide-react';
+import { Mail, Linkedin, ArrowUpRight, MapPin, Sun, Moon } from 'lucide-react';
 import { PROFILE } from '../data/profileData';
+import { useTheme } from '../context/ThemeContext';
 
 const QUICK_LINKS_COL_1 = [
   { label: 'Home', to: '/' },
@@ -20,9 +21,10 @@ const QUICK_LINKS_COL_2 = [
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { theme, toggleTheme } = useTheme();
 
   return (
-    <footer className="bg-[#102A56] text-white border-t border-[#1746A2]/40 no-print">
+    <footer className="bg-[#102A56] dark:bg-[#070E1C] text-white border-t border-[#1746A2]/40 dark:border-slate-800 no-print">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Identity Column */}
@@ -77,7 +79,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Direct Channels */}
+          {/* Direct Channels & Appearance */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-xs font-semibold tracking-[0.14em] uppercase text-slate-300">
               Academic & Executive Contact
@@ -101,7 +103,29 @@ export function Footer() {
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed pt-2">
+
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-xs font-medium text-slate-100 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                {theme === 'dark' ? (
+                  <>
+                    <Sun className="w-3.5 h-3.5 text-[#55A8F5]" />
+                    <span>Light Mode</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon className="w-3.5 h-3.5 text-[#55A8F5]" />
+                    <span>Dark Mode</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            <p className="text-xs text-slate-400 leading-relaxed pt-1">
               Fictional demonstration academic portfolio with illustrative credentials, publications, and institutional records.
             </p>
           </div>
@@ -115,7 +139,7 @@ export function Footer() {
           <p>
             Designed by{' '}
             <a
-              href="https://dypcoeiincubationcentre.com/index.html#"
+              href="https://dypcoeiincubationcentre.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#55A8F5] font-medium underline underline-offset-4 hover:text-white transition-colors"
