@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -72,10 +72,16 @@ export function ContactPage() {
     setSubmitted(false);
   };
 
+  useEffect(() => {
+    if (!copiedEmail) return;
+    const timer = window.setTimeout(() => setCopiedEmail(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copiedEmail]);
+
   const handleCopyEmail = () => {
-    navigator.clipboard?.writeText(PROFILE.email);
+    if (!PROFILE.email) return;
+    navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
     setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
   };
 
   return (
@@ -114,30 +120,57 @@ export function ContactPage() {
                       Direct Email
                     </p>
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <a
-                        href={`mailto:${PROFILE.email}`}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1746A2] hover:bg-[#102A56] text-white text-xs font-semibold rounded-md transition-colors"
-                      >
-                        <Mail className="w-4 h-4" />
-                        <span>{PROFILE.email}</span>
-                      </a>
-                      <button
-                        type="button"
-                        onClick={handleCopyEmail}
-                        className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-white dark:bg-[#13223D] border border-slate-300 dark:border-slate-700 hover:border-[#1746A2] text-xs font-semibold text-[#102A56] dark:text-white rounded-md transition-colors cursor-pointer"
-                      >
-                        {copiedEmail ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 text-[#1746A2] dark:text-[#55A8F5]" />
-                            <span>Copied</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3.5 h-3.5 text-[#718096] dark:text-slate-400" />
+                      {PROFILE.email ? (
+                        <>
+                          <a
+                            href={`mailto:${PROFILE.email}`}
+                            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1746A2] hover:bg-[#102A56] text-white text-xs font-semibold rounded-md transition-colors"
+                          >
+                            <Mail className="w-4 h-4" />
+                            <span>{PROFILE.email}</span>
+                          </a>
+                          <button
+                            type="button"
+                            onClick={handleCopyEmail}
+                            className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-white dark:bg-[#13223D] border border-slate-300 dark:border-slate-700 hover:border-[#1746A2] text-xs font-semibold text-[#102A56] dark:text-white rounded-md transition-colors cursor-pointer"
+                          >
+                            {copiedEmail ? (
+                              <>
+                                <Check className="w-3.5 h-3.5 text-[#1746A2] dark:text-[#55A8F5]" />
+                                <span>Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3.5 h-3.5 text-[#718096] dark:text-slate-400" />
+                                <span>Copy</span>
+                              </>
+                            )}
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            disabled
+                            aria-disabled="true"
+                            title="Email link not provided in this sample template"
+                            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1746A2]/60 text-white/90 text-xs font-semibold rounded-md cursor-not-allowed select-none"
+                          >
+                            <Mail className="w-4 h-4" />
+                            <span>Email Not Provided</span>
+                          </button>
+                          <button
+                            type="button"
+                            disabled
+                            aria-disabled="true"
+                            title="No email configured to copy"
+                            className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-white dark:bg-[#13223D] border border-slate-300 dark:border-slate-700 text-xs font-semibold text-[#718096] dark:text-slate-400 rounded-md cursor-not-allowed opacity-70"
+                          >
+                            <Copy className="w-3.5 h-3.5" />
                             <span>Copy</span>
-                          </>
-                        )}
-                      </button>
+                          </button>
+                        </>
+                      )}
                     </div>
                   </div>
 
@@ -145,16 +178,30 @@ export function ContactPage() {
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#718096] dark:text-slate-400 mb-2">
                       Professional Network
                     </p>
-                    <a
-                      href={PROFILE.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-[#13223D] border border-slate-300 dark:border-slate-700 hover:border-[#1746A2] text-[#102A56] dark:text-white text-xs font-semibold rounded-md transition-colors"
-                    >
-                      <Linkedin className="w-4 h-4 text-[#1746A2] dark:text-[#55A8F5]" />
-                      <span>Connect on LinkedIn</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#718096] dark:text-slate-400" />
-                    </a>
+                    {PROFILE.linkedin ? (
+                      <a
+                        href={PROFILE.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-[#13223D] border border-slate-300 dark:border-slate-700 hover:border-[#1746A2] text-[#102A56] dark:text-white text-xs font-semibold rounded-md transition-colors"
+                      >
+                        <Linkedin className="w-4 h-4 text-[#1746A2] dark:text-[#55A8F5]" />
+                        <span>Connect on LinkedIn</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#718096] dark:text-slate-400" />
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled
+                        aria-disabled="true"
+                        title="LinkedIn profile link not provided in this sample template"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-[#13223D] border border-slate-300 dark:border-slate-700 text-[#102A56]/60 dark:text-white/60 text-xs font-semibold rounded-md cursor-not-allowed select-none"
+                      >
+                        <Linkedin className="w-4 h-4 text-[#1746A2]/60 dark:text-[#55A8F5]/60" />
+                        <span>Connect on LinkedIn</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#718096]/60 dark:text-slate-400/60" />
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -185,14 +232,20 @@ export function ContactPage() {
                       </h3>
                       <p className="text-sm text-[#4A5568] dark:text-slate-300 max-w-md mx-auto leading-relaxed">
                         Thank you, <strong>{form.name}</strong>. Your message regarding “
-                        {form.subject}” has been validated for demonstration purposes. You may also reach out directly via{' '}
-                        <a
-                          href={`mailto:${PROFILE.email}`}
-                          className="text-[#1746A2] dark:text-[#55A8F5] font-semibold underline"
-                        >
-                          {PROFILE.email}
-                        </a>
-                        .
+                        {form.subject}” has been validated and recorded for demonstration purposes.
+                        {PROFILE.email && (
+                          <>
+                            {' '}
+                            You may also reach out directly via{' '}
+                            <a
+                              href={`mailto:${PROFILE.email}`}
+                              className="text-[#1746A2] dark:text-[#55A8F5] font-semibold underline"
+                            >
+                              {PROFILE.email}
+                            </a>
+                            .
+                          </>
+                        )}
                       </p>
                       <button
                         type="button"
@@ -352,12 +405,18 @@ export function ContactPage() {
                           <Send className="w-4 h-4" />
                           <span>Submit Inquiry</span>
                         </button>
-                        <a
-                          href={`mailto:${PROFILE.email}`}
-                          className="text-xs font-semibold text-[#1746A2] dark:text-[#55A8F5] hover:text-[#102A56] dark:hover:text-white"
-                        >
-                          Or open default email client
-                        </a>
+                        {PROFILE.email ? (
+                          <a
+                            href={`mailto:${PROFILE.email}`}
+                            className="text-xs font-semibold text-[#1746A2] dark:text-[#55A8F5] hover:text-[#102A56] dark:hover:text-white"
+                          >
+                            Or open default email client
+                          </a>
+                        ) : (
+                          <span className="text-xs text-[#718096] dark:text-slate-400">
+                            Official institutional inquiry form
+                          </span>
+                        )}
                       </div>
                     </motion.form>
                   )}

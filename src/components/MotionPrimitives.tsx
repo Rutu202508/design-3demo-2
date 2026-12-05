@@ -80,7 +80,7 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ duration: 0.5, delay, ease: EASE_OUT_EXPO }}
       className={className}
     >
@@ -160,7 +160,7 @@ export function StaggerContainer({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.08 }}
+      viewport={{ once: true, amount: 0.05 }}
       variants={variants}
       className={className}
     >

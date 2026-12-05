@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Building2, Cpu, Factory, Leaf } from 'lucide-react';
 
@@ -19,6 +19,7 @@ export function TechnicalDiagramVisual({
   type?: 'robotics' | 'iiot' | 'digital-twin' | 'sustainable';
   title?: string;
 }) {
+  const patternId = useId();
   const iconMap = {
     robotics: <Cpu className="w-8 h-8 text-[#1746A2] dark:text-[#55A8F5]" />,
     iiot: <Factory className="w-8 h-8 text-[#1746A2] dark:text-[#55A8F5]" />,
@@ -35,11 +36,11 @@ export function TechnicalDiagramVisual({
         fill="none"
       >
         <defs>
-          <pattern id="tech-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <pattern id={patternId} width="24" height="24" patternUnits="userSpaceOnUse">
             <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" strokeWidth="0.75" />
           </pattern>
         </defs>
-        <rect width="400" height="260" fill="url(#tech-grid)" />
+        <rect width="400" height="260" fill={`url(#${patternId})`} />
         <circle cx="200" cy="130" r="78" stroke="#1746A2" strokeOpacity="0.18" strokeWidth="1.25" strokeDasharray="4 5" />
         <circle cx="200" cy="130" r="108" stroke="#55A8F5" strokeOpacity="0.24" strokeWidth="1" />
         <path d="M40 130 H360 M200 20 V240" stroke="#1746A2" strokeOpacity="0.12" strokeWidth="1" />
@@ -67,6 +68,10 @@ export function ResilientImage({
 }: ResilientImageProps) {
   const [failed, setFailed] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   if (!src || failed) {
     return (

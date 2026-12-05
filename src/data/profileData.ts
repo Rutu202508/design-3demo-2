@@ -129,8 +129,8 @@ export const PROFILE = {
   experienceYears: '20+ Years',
   specialization:
     'Robotics, Automation, Advanced Manufacturing and Engineering Education',
-  email: 'rohan.kulkarni@example.com',
-  linkedin: 'https://www.linkedin.com/in/your-profile/',
+  email: '',
+  linkedin: '',
   officeAddress:
     'Office of the Principal, Meridian College of Engineering, Academic Enclave, Pune 411045',
   demoNotice:

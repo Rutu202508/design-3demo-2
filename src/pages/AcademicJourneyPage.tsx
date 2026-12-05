@@ -37,7 +37,7 @@ export function AcademicJourneyPage() {
                   onClick={() => {
                     setSelectedId(item.id);
                     const el = document.getElementById(`milestone-${item.id}`);
-                    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
                   className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                     active
@@ -88,7 +88,7 @@ export function AcademicJourneyPage() {
                         setSelectedId(milestone.id);
                       }
                     }}
-                    className={`group rounded-xl border p-6 sm:p-8 transition-all cursor-pointer ${
+                    className={`scroll-mt-24 group rounded-xl border p-6 sm:p-8 transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-[#F3F7FD]/70 dark:bg-[#101C33] border-[#1746A2] dark:border-[#55A8F5] shadow-[0_12px_32px_-16px_rgba(23,70,162,0.28)]'
                         : 'bg-white dark:bg-[#13223D] border-slate-200 dark:border-slate-800 hover:border-[#1746A2]/50 dark:hover:border-[#55A8F5]/50'

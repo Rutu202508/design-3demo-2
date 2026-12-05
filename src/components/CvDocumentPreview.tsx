@@ -20,39 +20,38 @@ export function CvDocumentPreview({ zoom = 100 }: CvDocumentPreviewProps) {
   return (
     <div className="w-full overflow-x-auto pb-4">
       <div
-        className="mx-auto transition-transform duration-200 origin-top"
+        className="mx-auto transition-all duration-200"
         style={{
           width: '100%',
           maxWidth: '860px',
-          transform: `scale(${scale})`,
-          marginBottom: scale > 1 ? `${(scale - 1) * 900}px` : undefined,
+          zoom: scale,
         }}
       >
         <article className="print-document bg-white border border-slate-200 shadow-[0_12px_40px_-16px_rgba(16,42,86,0.16)] rounded-lg overflow-hidden">
           {/* Executive Letterhead */}
-          <div className="bg-[#102A56] text-white px-8 sm:px-12 py-9 border-b-4 border-[#55A8F5]">
+          <div className="bg-[#102A56] text-white px-5 sm:px-12 py-7 sm:py-9 border-b-4 border-[#55A8F5]">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#55A8F5] mb-2">
                   Official Curriculum Vitae
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+                <h2 className="font-serif text-2xl sm:text-4xl font-semibold tracking-tight text-white">
                   {PROFILE.name}
                 </h2>
                 <p className="mt-1.5 text-sm sm:text-base text-slate-200">
                   {PROFILE.designation}
                 </p>
-                <p className="text-sm text-slate-300">{PROFILE.institution}</p>
+                <p className="text-xs sm:text-sm text-slate-300">{PROFILE.institution}</p>
               </div>
               <div className="text-xs sm:text-right text-slate-200 space-y-1">
-                <p>{PROFILE.email}</p>
+                {PROFILE.email && <p>{PROFILE.email}</p>}
                 <p>{PROFILE.location}</p>
                 <p>Academic Tenure: {PROFILE.experienceYears}</p>
               </div>
             </div>
           </div>
 
-          <div className="px-8 sm:px-12 py-9 space-y-9 text-[#202B3C]">
+          <div className="px-5 sm:px-12 py-7 sm:py-9 space-y-8 sm:space-y-9 text-[#202B3C]">
             {/* Demonstration Profile Note */}
             <p className="text-xs italic text-[#718096] border-b border-slate-200 pb-4">
               {PROFILE.demoNotice}
@@ -225,11 +224,15 @@ export function CvDocumentPreview({ zoom = 100 }: CvDocumentPreviewProps) {
                   </div>
                   <div>
                     <dt className="font-semibold text-[#102A56] inline">Email: </dt>
-                    <dd className="inline">{PROFILE.email}</dd>
+                    <dd className="inline">
+                      {PROFILE.email || 'Not configured (Sample Template)'}
+                    </dd>
                   </div>
                   <div>
                     <dt className="font-semibold text-[#102A56] inline">LinkedIn: </dt>
-                    <dd className="inline">{PROFILE.linkedin}</dd>
+                    <dd className="inline">
+                      {PROFILE.linkedin || 'Not configured (Sample Template)'}
+                    </dd>
                   </div>
                 </dl>
               </div>

@@ -1,9 +1,9 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowRight,
-  Download,
+  Eye,
   Mail,
   BookOpen,
   Cpu,
@@ -28,9 +28,10 @@ import {
   TextReveal,
 } from '../components/MotionPrimitives';
 import { ResilientImage } from '../components/ResilientImage';
-import { downloadOfficialCvPdf } from '../utils/pdfGenerator';
+import { CvPreviewModal } from '../components/CvPreviewModal';
 
 export function HomePage() {
+  const [cvPreviewOpen, setCvPreviewOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const heroRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
@@ -98,11 +99,11 @@ export function HomePage() {
                   <MagneticWrapper strength={0.16}>
                     <button
                       type="button"
-                      onClick={downloadOfficialCvPdf}
+                      onClick={() => setCvPreviewOpen(true)}
                       className="inline-flex items-center gap-2 px-5 py-3 bg-white dark:bg-[#13223D] hover:bg-[#F3F7FD] dark:hover:bg-slate-800 text-[#102A56] dark:text-white border border-slate-300 dark:border-slate-700 hover:border-[#1746A2]/40 text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1746A2]"
                     >
-                      <Download className="w-4 h-4 text-[#1746A2] dark:text-[#55A8F5]" />
-                      <span>Download Official CV</span>
+                      <Eye className="w-4 h-4 text-[#1746A2] dark:text-[#55A8F5]" />
+                      <span>Preview Official CV</span>
                     </button>
                   </MagneticWrapper>
 
@@ -460,6 +461,11 @@ export function HomePage() {
           </p>
         </div>
       </section>
+
+      <CvPreviewModal
+        isOpen={cvPreviewOpen}
+        onClose={() => setCvPreviewOpen(false)}
+      />
     </div>
   );
 }

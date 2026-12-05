@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Search, X, Copy, Check, BookOpen } from 'lucide-react';
 import {
@@ -38,11 +38,30 @@ export function ResearchPage() {
     });
   }, [searchQuery, selectedCategory]);
 
+  useEffect(() => {
+    if (!activePaper) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActivePaper(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activePaper]);
+
+  useEffect(() => {
+    if (!copiedId) return;
+    const timer = window.setTimeout(() => setCopiedId(null), 2200);
+    return () => window.clearTimeout(timer);
+  }, [copiedId]);
+
   const handleCopyCitation = (paper: ResearchPaper) => {
     const citation = `${paper.authors} (${paper.year}). "${paper.title}." ${paper.journal}. DOI: ${paper.doi}`;
-    navigator.clipboard?.writeText(citation);
+    navigator.clipboard?.writeText(citation).catch(() => {});
     setCopiedId(paper.id);
-    setTimeout(() => setCopiedId(null), 2200);
   };
 
   return (

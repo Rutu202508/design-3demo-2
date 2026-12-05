@@ -85,23 +85,51 @@ export function Footer() {
               Academic & Executive Contact
             </h3>
             <div className="space-y-3">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="flex items-center gap-2.5 text-sm text-slate-200 hover:text-[#55A8F5] transition-colors"
-              >
-                <Mail className="w-4 h-4 text-[#55A8F5] shrink-0" />
-                <span>{PROFILE.email}</span>
-              </a>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-slate-200 hover:text-[#55A8F5] transition-colors"
-              >
-                <Linkedin className="w-4 h-4 text-[#55A8F5] shrink-0" />
-                <span>LinkedIn Profile</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              {PROFILE.email ? (
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="flex items-center gap-2.5 text-sm text-slate-200 hover:text-[#55A8F5] transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-[#55A8F5] shrink-0" />
+                  <span>{PROFILE.email}</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  title="Email link not provided in this sample template"
+                  className="flex items-center gap-2.5 text-sm text-slate-300/75 cursor-not-allowed select-none"
+                >
+                  <Mail className="w-4 h-4 text-[#55A8F5]/75 shrink-0" />
+                  <span>Email (Not Provided)</span>
+                </button>
+              )}
+
+              {PROFILE.linkedin ? (
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-slate-200 hover:text-[#55A8F5] transition-colors"
+                >
+                  <Linkedin className="w-4 h-4 text-[#55A8F5] shrink-0" />
+                  <span>LinkedIn Profile</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  title="LinkedIn profile link not provided in this sample template"
+                  className="inline-flex items-center gap-2 text-sm text-slate-300/75 cursor-not-allowed select-none"
+                >
+                  <Linkedin className="w-4 h-4 text-[#55A8F5]/75 shrink-0" />
+                  <span>LinkedIn Profile</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                </button>
+              )}
             </div>
 
             <div className="pt-1">
@@ -139,7 +167,16 @@ export function Footer() {
           <p>
             Designed by{' '}
             <a
-              href="https://dypcoeiincubationcentre.com/"
+              href="https://rutuja-portfolio-oquf.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#55A8F5] font-medium underline underline-offset-4 hover:text-white transition-colors"
+            >
+              Rutuja Kendre
+            </a>{' '}
+            |{' '}
+            <a
+              href="https://dypcoeiincubationcentre.com/index.html"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#55A8F5] font-medium underline underline-offset-4 hover:text-white transition-colors"

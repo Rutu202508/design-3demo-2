@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
@@ -24,6 +24,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
   const location = useLocation();
   const shouldReduceMotion = useReducedMotion();
   const { theme, toggleTheme } = useTheme();
@@ -38,6 +39,24 @@ export function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMoreOpen(false);
+    };
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [moreOpen]);
 
   const isMoreActive = COMPACT_DESKTOP_MORE.some((item) => item.to === location.pathname);
 
@@ -124,6 +143,7 @@ export function Navbar() {
           ))}
 
           <div
+            ref={dropdownRef}
             className="relative"
             onMouseEnter={() => setMoreOpen(true)}
             onMouseLeave={() => setMoreOpen(false)}
@@ -177,8 +197,22 @@ export function Navbar() {
           </div>
         </nav>
 
-        {/* Primary Action + Mobile Trigger */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Primary Action + Theme Toggle + Mobile Trigger */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-md border border-slate-200 dark:border-slate-700 text-[#102A56] dark:text-slate-200 hover:bg-[#F3F7FD] dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            {theme === 'dark' ? (
+              <Sun className="w-4 h-4 text-[#55A8F5]" />
+            ) : (
+              <Moon className="w-4 h-4 text-[#1746A2]" />
+            )}
+          </button>
+
           <Link
             to="/contact"
             className={`hidden lg:inline-flex items-center justify-center px-4 py-2 text-[13px] font-semibold rounded-md transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1746A2] ${

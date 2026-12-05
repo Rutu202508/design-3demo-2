@@ -83,12 +83,21 @@ export function downloadOfficialCvPdf(): void {
 
   doc.setFontSize(8.8);
   doc.setTextColor(203, 213, 225);
+  const metaParts = [
+    `Location: ${PROFILE.location}`,
+    `Experience: ${PROFILE.experienceYears}`,
+  ];
+  if (PROFILE.email) {
+    metaParts.unshift(`Email: ${PROFILE.email}`);
+  }
+  doc.text(metaParts.join('   |   '), marginX, 28.5);
   doc.text(
-    `Email: ${PROFILE.email}   |   Location: ${PROFILE.location}   |   Experience: ${PROFILE.experienceYears}`,
+    PROFILE.linkedin
+      ? `LinkedIn: ${PROFILE.linkedin}`
+      : 'Portfolio Mode: Illustrative Academic Demonstration Profile',
     marginX,
-    28.5
+    33.5
   );
-  doc.text(`LinkedIn: ${PROFILE.linkedin}`, marginX, 33.5);
 
   y = 46;
 
@@ -141,15 +150,18 @@ export function downloadOfficialCvPdf(): void {
   EXPERIENCE_ROLES.forEach((exp) => {
     ensureSpace(20);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
-    doc.setTextColor(16, 42, 86);
-    doc.text(exp.role, marginX, y);
-
-    doc.setFont('helvetica', 'bold');
     doc.setFontSize(9);
     doc.setTextColor(23, 70, 162);
     doc.text(exp.period, pageWidth - marginX, y, { align: 'right' });
-    y += 4.3;
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(16, 42, 86);
+    const roleLines = doc.splitTextToSize(exp.role, contentWidth - 38) as string[];
+    roleLines.forEach((line) => {
+      doc.text(line, marginX, y);
+      y += 4.3;
+    });
 
     addWrappedText(
       `${exp.organization} · ${exp.location}`,

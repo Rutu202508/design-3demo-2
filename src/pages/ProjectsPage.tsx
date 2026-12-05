@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Handshake, Lightbulb, X } from 'lucide-react';
 import { ENGINEERING_PROJECTS, EngineeringProject } from '../data/profileData';
@@ -14,6 +14,20 @@ import { ResilientImage } from '../components/ResilientImage';
 export function ProjectsPage() {
   const [selectedProject, setSelectedProject] = useState<EngineeringProject | null>(null);
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedProject]);
 
   return (
     <div>
