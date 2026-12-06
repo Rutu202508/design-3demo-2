@@ -15,7 +15,6 @@ const QUICK_LINKS_COL_2 = [
   { label: 'Projects', to: '/projects' },
   { label: 'Achievements', to: '/achievements' },
   { label: 'Gallery', to: '/gallery' },
-  { label: 'Official CV', to: '/cv' },
   { label: 'Contact', to: '/contact' },
 ];
 

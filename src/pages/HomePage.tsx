@@ -39,7 +39,6 @@ export function HomePage() {
     offset: ['start start', 'end start'],
   });
   const portraitParallaxY = useTransform(scrollYProgress, [0, 1], [0, 28]);
-  const campusParallaxY = useTransform(scrollYProgress, [0, 1], [0, -24]);
 
   return (
     <div>
@@ -149,21 +148,6 @@ export function HomePage() {
                     alt="Portrait of Prof. Rohan Kulkarni, Principal and Professor of Mechanical Engineering"
                     className="w-full h-full"
                     imgClassName="w-full h-full object-cover object-top"
-                  />
-                </motion.div>
-
-                {/* Overlapping Campus Architectural Inset */}
-                <motion.div
-                  initial={shouldReduceMotion ? undefined : { opacity: 0, x: -18, y: 18 }}
-                  animate={{ opacity: 1, x: 0, y: 0 }}
-                  style={shouldReduceMotion ? undefined : { y: campusParallaxY }}
-                  transition={{ duration: 0.7, delay: 0.25, ease: EASE_OUT_EXPO }}
-                  className="hidden sm:block absolute -bottom-6 left-0 z-20 w-[46%] aspect-[16/10] rounded-xl overflow-hidden shadow-[0_18px_40px_-14px_rgba(16,42,86,0.25)] border-4 border-white dark:border-[#0B1426]"
-                >
-                  <ResilientImage
-                    src={IMAGES.campus}
-                    alt="Meridian College of Engineering campus atrium in Pune"
-                    className="w-full h-full"
                   />
                 </motion.div>
 

@@ -14,7 +14,6 @@ const PRIMARY_LINKS = [
   { label: 'Projects', to: '/projects' },
   { label: 'Achievements', to: '/achievements' },
   { label: 'Gallery', to: '/gallery' },
-  { label: 'CV', to: '/cv' },
 ];
 
 const COMPACT_DESKTOP_MAIN = PRIMARY_LINKS.slice(0, 5);
