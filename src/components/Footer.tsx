@@ -166,15 +166,6 @@ export function Footer() {
           <p>
             Designed by{' '}
             <a
-              href="https://rutuja-portfolio-oquf.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#55A8F5] font-medium underline underline-offset-4 hover:text-white transition-colors"
-            >
-              Rutuja Kendre
-            </a>{' '}
-            |{' '}
-            <a
               href="https://dypcoeiincubationcentre.com/index.html"
               target="_blank"
               rel="noopener noreferrer"
